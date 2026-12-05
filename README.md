@@ -207,9 +207,9 @@ tests/                       <- unit tests on synthetic data
 
 Run the tests with `pip install pytest && pytest`. They use synthetic data, so they run in seconds.
 
-## Limitations and Next Steps
+## What I'd Improve Next
 
-1. **The data is from 2014-2015.** The relationships (location, size, quality) are still informative, but the dollar values would need retraining on recent sales.
-2. **Linear models miss interactions**, for example a view is probably worth more on a waterfront house. Gradient boosting (LightGBM/XGBoost) is the natural next comparison, using the same bootstrap framework to check if the gain is real.
-3. **Repeat sales.** 177 houses were sold more than once in the period; a group-aware split by house `id` would make the test set fully independent.
-4. **Spatial validation.** Testing on whole zip codes left out of training would show how the model behaves in a neighbourhood it has never seen.
+1. **Retrain on recent sales.** The data covers 2014-2015, so the relationships (location, size, quality) are still useful but the dollar values are out of date.
+2. **Try gradient boosting (LightGBM/XGBoost).** Linear models miss interactions, for example a view is probably worth more on a waterfront house. I'd compare it using the same bootstrap framework, to check if any gain is real and not just noise.
+3. **Split by house, not by sale.** 177 houses were sold more than once in the period, so the same house can appear in train and test. A group-aware split by `id` would make the test set fully independent.
+4. **Validate on unseen neighbourhoods.** Leaving whole zip codes out of training would show how the model behaves in an area it has never seen.
