@@ -1,5 +1,7 @@
-﻿pandas
-numpy
-scikit-learn
-matplotlib
+﻿pandas==2.2.2
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.5.0
+statsmodels==0.15.0
+matplotlib==3.8.4
 jupyter

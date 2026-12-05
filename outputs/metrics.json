@@ -1,0 +1,515 @@
+{
+  "data": {
+    "rows_raw": 21613,
+    "rows_removed": 17,
+    "rows": 21596,
+    "train": 16197,
+    "test": 5399,
+    "price_median": 450000.0,
+    "price_skew": 4.025670312013786,
+    "log_price_skew": 0.4301855335688103,
+    "n_zipcodes": 70
+  },
+  "ablation": [
+    {
+      "step": "1. sqft_living only",
+      "n_features": 1,
+      "R2": 0.49893268882439523,
+      "MAE": 172515.70397325186,
+      "RMSE": 262880.15572788595,
+      "MedAPE": 27.785767855981614
+    },
+    {
+      "step": "2. + log(price) target",
+      "n_features": 1,
+      "R2": 0.42231404421847807,
+      "MAE": 168423.1511786558,
+      "RMSE": 282264.11758284044,
+      "MedAPE": 26.60023303952792
+    },
+    {
+      "step": "3. + house characteristics",
+      "n_features": 9,
+      "R2": 0.6360591111860752,
+      "MAE": 140883.4342750767,
+      "RMSE": 224039.8089000547,
+      "MedAPE": 22.727584335019348
+    },
+    {
+      "step": "4. + engineered features",
+      "n_features": 18,
+      "R2": 0.8078022107990583,
+      "MAE": 96216.49331547129,
+      "RMSE": 162811.08171674353,
+      "MedAPE": 14.139219993092992
+    },
+    {
+      "step": "5. + zip code",
+      "n_features": 19,
+      "R2": 0.8869926697642059,
+      "MAE": 72677.26488081568,
+      "RMSE": 124842.67777200486,
+      "MedAPE": 9.770061279058162
+    }
+  ],
+  "test_metrics": {
+    "Baseline (sqft_living)": {
+      "R2": 0.49893268882439523,
+      "MAE": 172515.70397325186,
+      "RMSE": 262880.15572788595,
+      "MedAPE": 27.785767855981614
+    },
+    "Linear": {
+      "R2": 0.8869926697642059,
+      "MAE": 72677.26488081568,
+      "RMSE": 124842.67777200486,
+      "MedAPE": 9.770061279058162
+    },
+    "Ridge": {
+      "R2": 0.8869646266521802,
+      "MAE": 72677.02901711137,
+      "RMSE": 124858.16685586986,
+      "MedAPE": 9.767533300697062
+    },
+    "Lasso": {
+      "R2": 0.8872753913689351,
+      "MAE": 72672.36465938535,
+      "RMSE": 124686.41434430768,
+      "MedAPE": 9.79675214502638
+    }
+  },
+  "train_metrics": {
+    "Baseline (sqft_living)": {
+      "R2": 0.4905076889895007,
+      "MAE": 173766.34723798523,
+      "RMSE": 261036.61852224107,
+      "MedAPE": 28.362476498074674
+    },
+    "Linear": {
+      "R2": 0.8799216860408913,
+      "MAE": 71566.89138476469,
+      "RMSE": 126725.76116915706,
+      "MedAPE": 9.684513260373762
+    },
+    "Ridge": {
+      "R2": 0.8799247230892675,
+      "MAE": 71567.79754271521,
+      "RMSE": 126724.1585704525,
+      "MedAPE": 9.692650364906434
+    },
+    "Lasso": {
+      "R2": 0.8799253171808011,
+      "MAE": 71561.81156807959,
+      "RMSE": 126723.84507609814,
+      "MedAPE": 9.685487633412267
+    }
+  },
+  "bootstrap_ci": [
+    {
+      "model": "Baseline (sqft_living)",
+      "metric": "R2",
+      "ci_low": 0.47187867335996764,
+      "ci_high": 0.5230004081938366
+    },
+    {
+      "model": "Baseline (sqft_living)",
+      "metric": "MAE",
+      "ci_low": 166988.15989142025,
+      "ci_high": 177669.2795463991
+    },
+    {
+      "model": "Baseline (sqft_living)",
+      "metric": "RMSE",
+      "ci_low": 242397.81427748338,
+      "ci_high": 286055.78937786457
+    },
+    {
+      "model": "Linear",
+      "metric": "R2",
+      "ci_low": 0.8681442181243461,
+      "ci_high": 0.9041841081176991
+    },
+    {
+      "model": "Linear",
+      "metric": "MAE",
+      "ci_low": 70083.08439595651,
+      "ci_high": 75373.3829890604
+    },
+    {
+      "model": "Linear",
+      "metric": "RMSE",
+      "ci_low": 116571.46518306973,
+      "ci_high": 132893.8427331153
+    },
+    {
+      "model": "Ridge",
+      "metric": "R2",
+      "ci_low": 0.868127362370029,
+      "ci_high": 0.9041172035790574
+    },
+    {
+      "model": "Ridge",
+      "metric": "MAE",
+      "ci_low": 70083.90928019877,
+      "ci_high": 75382.56522469205
+    },
+    {
+      "model": "Ridge",
+      "metric": "RMSE",
+      "ci_low": 116556.92070056086,
+      "ci_high": 132945.05475029434
+    },
+    {
+      "model": "Lasso",
+      "metric": "R2",
+      "ci_low": 0.8683478032016924,
+      "ci_high": 0.9044944444516132
+    },
+    {
+      "model": "Lasso",
+      "metric": "MAE",
+      "ci_low": 70101.36212638114,
+      "ci_high": 75394.52692608196
+    },
+    {
+      "model": "Lasso",
+      "metric": "RMSE",
+      "ci_low": 116384.42955203973,
+      "ci_high": 132736.01402298984
+    }
+  ],
+  "bootstrap_diffs": [
+    {
+      "comparison": "Ridge - Linear",
+      "rmse_diff_mean": 15.679121835346828,
+      "ci_low": -9.738415768661435,
+      "ci_high": 45.293363086038156,
+      "p_value": 0.258
+    },
+    {
+      "comparison": "Lasso - Linear",
+      "rmse_diff_mean": -159.44300161463926,
+      "ci_low": -325.32289252151315,
+      "ci_high": -37.41523178987303,
+      "p_value": 0.004
+    },
+    {
+      "comparison": "Ridge - Lasso",
+      "rmse_diff_mean": 175.12212344998605,
+      "ci_low": 45.35455374500634,
+      "ci_high": 361.94920306133423,
+      "p_value": 0.002
+    },
+    {
+      "comparison": "Ridge - Baseline (sqft_living)",
+      "rmse_diff_mean": -138137.16825559153,
+      "ci_low": -158847.83250791277,
+      "ci_high": -120733.28661992922,
+      "p_value": 0.001
+    }
+  ],
+  "cv_rmse": {
+    "Linear": {
+      "mean": 127265.50809663134,
+      "std": 5872.618966591571
+    },
+    "Ridge": {
+      "mean": 127257.79728666614,
+      "std": 5844.763391431046
+    },
+    "Lasso": {
+      "mean": 127262.29797690667,
+      "std": 5904.4243664837495
+    }
+  },
+  "chosen_model": "Ridge",
+  "best_alpha": {
+    "Ridge": 0.001082636733874054,
+    "Lasso": 5.623413251903491e-06
+  },
+  "lasso_zero_coefs": 2,
+  "n_coefs": 87,
+  "vif": [
+    {
+      "feature": "years_since_update",
+      "VIF": 37.55573692301551
+    },
+    {
+      "feature": "house_age",
+      "VIF": 37.554842659003775
+    },
+    {
+      "feature": "log_sqft_lot",
+      "VIF": 7.041125865124607
+    },
+    {
+      "feature": "log_sqft_lot15",
+      "VIF": 6.756380750517258
+    },
+    {
+      "feature": "renovated",
+      "VIF": 6.509969512992541
+    },
+    {
+      "feature": "log_sqft_living",
+      "VIF": 5.979459606526813
+    },
+    {
+      "feature": "distance_from_space_needle",
+      "VIF": 5.536667926913022
+    },
+    {
+      "feature": "bathrooms",
+      "VIF": 3.3895886801802195
+    },
+    {
+      "feature": "grade",
+      "VIF": 3.1925947616086217
+    },
+    {
+      "feature": "long",
+      "VIF": 2.8859465014855648
+    },
+    {
+      "feature": "log_sqft_living15",
+      "VIF": 2.8776362240950126
+    },
+    {
+      "feature": "lat",
+      "VIF": 2.4882956617795062
+    },
+    {
+      "feature": "floors",
+      "VIF": 2.211508845283585
+    },
+    {
+      "feature": "bedrooms",
+      "VIF": 1.846764264082351
+    },
+    {
+      "feature": "has_basement",
+      "VIF": 1.6149645201539489
+    },
+    {
+      "feature": "view",
+      "VIF": 1.3975466760520536
+    },
+    {
+      "feature": "condition",
+      "VIF": 1.2416726118394679
+    },
+    {
+      "feature": "waterfront",
+      "VIF": 1.219185728291262
+    }
+  ],
+  "heteroscedasticity": {
+    "price": {
+      "lm_stat": 1178.7821039596097,
+      "p_value": 3.929625614459063e-239
+    },
+    "log_price": {
+      "lm_stat": 889.1082015693344,
+      "p_value": 3.2987694754085983e-177
+    }
+  },
+  "effects": [
+    {
+      "feature": "distance_from_space_needle",
+      "effect_pct": -20.50554959461569,
+      "ci_low_pct": -22.223468683605297,
+      "ci_high_pct": -18.74968530613772,
+      "p_value": 3.574732838138523e-94
+    },
+    {
+      "feature": "log_sqft_living",
+      "effect_pct": 18.654408084903107,
+      "ci_low_pct": 17.734197144895923,
+      "ci_high_pct": 19.581811397174608,
+      "p_value": 0.0
+    },
+    {
+      "feature": "long",
+      "effect_pct": 12.424481952270439,
+      "ci_low_pct": 9.738369921636947,
+      "ci_high_pct": 15.176343071816657,
+      "p_value": 2.2729979821799896e-21
+    },
+    {
+      "feature": "grade",
+      "effect_pct": 11.874940427408976,
+      "ci_low_pct": 11.245456041365355,
+      "ci_high_pct": 12.507986762015477,
+      "p_value": 0.0
+    },
+    {
+      "feature": "log_sqft_lot",
+      "effect_pct": 7.1035595626945724,
+      "ci_low_pct": 6.09864973092169,
+      "ci_high_pct": 8.117987364512857,
+      "p_value": 3.4551656846998655e-46
+    },
+    {
+      "feature": "log_sqft_living15",
+      "effect_pct": 5.63405007258575,
+      "ci_low_pct": 5.029518120875265,
+      "ci_high_pct": 6.242061606866733,
+      "p_value": 3.5545439780625193e-78
+    },
+    {
+      "feature": "waterfront",
+      "effect_pct": 4.644690413211294,
+      "ci_low_pct": 4.211030736322141,
+      "ci_high_pct": 5.080154704391582,
+      "p_value": 7.372399209187541e-102
+    },
+    {
+      "feature": "view",
+      "effect_pct": 4.560199352771743,
+      "ci_low_pct": 4.156279172086164,
+      "ci_high_pct": 4.965685944178433,
+      "p_value": 6.660748093738553e-113
+    },
+    {
+      "feature": "condition",
+      "effect_pct": 3.43780020473361,
+      "ci_low_pct": 3.0622059740225582,
+      "ci_high_pct": 3.814763230385654,
+      "p_value": 4.2045476236982405e-74
+    },
+    {
+      "feature": "bathrooms",
+      "effect_pct": 3.022796120516924,
+      "ci_low_pct": 2.418202444547024,
+      "ci_high_pct": 3.6309588252755987,
+      "p_value": 3.522630920446063e-23
+    },
+    {
+      "feature": "house_age",
+      "effect_pct": 2.3425809100892314,
+      "ci_low_pct": 0.24219014705724184,
+      "ci_high_pct": 4.486981499232923,
+      "p_value": 0.028626091383533416
+    },
+    {
+      "feature": "has_basement",
+      "effect_pct": -2.312345723981568,
+      "ci_low_pct": -2.679597192133587,
+      "ci_high_pct": -1.943708383628362,
+      "p_value": 4.281433281312709e-34
+    },
+    {
+      "feature": "years_since_update",
+      "effect_pct": -1.9872928527038147,
+      "ci_low_pct": -3.980974804103554,
+      "ci_high_pct": 0.047784725398325456,
+      "p_value": 0.05556884255553627
+    },
+    {
+      "feature": "log_sqft_lot15",
+      "effect_pct": -1.5659342371661,
+      "ci_low_pct": -2.418090536035855,
+      "ci_high_pct": -0.7063362888995339,
+      "p_value": 0.00037394662245322655
+    },
+    {
+      "feature": "bedrooms",
+      "effect_pct": -1.3168802339556196,
+      "ci_low_pct": -1.7257929827877438,
+      "ci_high_pct": -0.906266025083946,
+      "p_value": 3.919293312591162e-10
+    },
+    {
+      "feature": "lat",
+      "effect_pct": -0.7616662683452069,
+      "ci_low_pct": -3.1304374476649133,
+      "ci_high_pct": 1.6650289559700049,
+      "p_value": 0.5350686670199356
+    },
+    {
+      "feature": "renovated",
+      "effect_pct": 0.6657415192587779,
+      "ci_low_pct": -0.1976679114468083,
+      "ci_high_pct": 1.5366204732653932,
+      "p_value": 0.1311047445550746
+    },
+    {
+      "feature": "floors",
+      "effect_pct": -0.6575512177311116,
+      "ci_low_pct": -1.112519736033768,
+      "ci_high_pct": -0.2004894480674757,
+      "p_value": 0.00484943698388551
+    }
+  ],
+  "zip_effects": {
+    "top": {
+      "zip_98039": 113.4,
+      "zip_98004": 80.3,
+      "zip_98112": 67.7
+    },
+    "bottom": {
+      "zip_98168": -22.0,
+      "zip_98178": -20.9,
+      "zip_98055": -15.7
+    }
+  },
+  "prediction_interval": {
+    "0.8": {
+      "low_mult": 0.811531023714927,
+      "high_mult": 1.2210752910826346,
+      "test_coverage": 0.790146323393221
+    },
+    "0.95": {
+      "low_mult": 0.6889285720366639,
+      "high_mult": 1.416444350936057,
+      "test_coverage": 0.9451750324134099
+    }
+  },
+  "error_by_segment": [
+    {
+      "segment": "Q1",
+      "pred_min": 110713.54456866192,
+      "pred_max": 298154.89828908263,
+      "n": 1080,
+      "mae": 34534.97338500855,
+      "median_ape": 10.047820677816242,
+      "coverage_80": 0.7620370370370371
+    },
+    {
+      "segment": "Q2",
+      "pred_min": 298234.5998542697,
+      "pred_max": 398735.55453882413,
+      "n": 1080,
+      "mae": 43377.044964602625,
+      "median_ape": 9.557682499162475,
+      "coverage_80": 0.8203703703703704
+    },
+    {
+      "segment": "Q3",
+      "pred_min": 398798.125135691,
+      "pred_max": 511917.9583709892,
+      "n": 1079,
+      "mae": 57980.00938337086,
+      "median_ape": 9.613433369724385,
+      "coverage_80": 0.809082483781279
+    },
+    {
+      "segment": "Q4",
+      "pred_min": 511931.3626753361,
+      "pred_max": 689340.4713954342,
+      "n": 1080,
+      "mae": 73368.36555885403,
+      "median_ape": 9.231790366821937,
+      "coverage_80": 0.8092592592592592
+    },
+    {
+      "segment": "Q5",
+      "pred_min": 689372.2167411711,
+      "pred_max": 5913390.749604608,
+      "n": 1080,
+      "mae": 154111.1434422081,
+      "median_ape": 10.829793091126168,
+      "coverage_80": 0.75
+    }
+  ]
+}
